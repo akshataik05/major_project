@@ -82,3 +82,33 @@ class PredictionResponse(BaseModel):
     confidence: float
     probabilities: Dict[str, float]
     disclaimer: str
+
+
+class CalmBenchmarkRecord(BaseModel):
+    sector: str
+    stress_event: str
+    window_start: str
+    window_end: str
+    max_drawdown_pct: float
+    var_95: float
+    recovery_days: Optional[float] = None
+    recovery_days_extended: Optional[float] = None
+    sharpe_drop: float
+    risk_label: str
+    peak_date: Optional[str] = None
+    trough_date: Optional[str] = None
+    peak_to_trough_days: Optional[int] = None
+
+
+class CalmBenchmarkResponse(BaseModel):
+    event_id: str
+    window_name: str
+    window_start: str
+    window_end: str
+    trading_days: int
+    nifty50_mdd_pct: float
+    hurdle_threshold_pct: float
+    low_risk_count: int
+    total_sectors: int
+    explanation: str
+    records: List[CalmBenchmarkRecord]

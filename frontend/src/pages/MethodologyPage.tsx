@@ -6,8 +6,7 @@ import {
   ArrowDownRight,
   Clock,
   Layers,
-  FileText,
-  ExternalLink
+  FileText
 } from 'lucide-react';
 
 export const MethodologyPage: React.FC = () => {
@@ -57,166 +56,160 @@ export const MethodologyPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-8 animate-fade-in">
+    <div className="space-y-7">
       {/* Header */}
       <div>
-        <div className="flex items-center space-x-2 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+        <div className="flex items-center space-x-2 text-blue-700 text-xs font-semibold uppercase tracking-wider">
           <BookOpen className="w-4 h-4" />
-          <span>Quantitative Research Methodology & Formulations</span>
+          <span>Quantitative Research Methodology &amp; Formulations</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
-          Research Methodology & Metric Definitions
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
+          Research Methodology &amp; Metric Definitions
         </h2>
-        <p className="text-sm text-slate-400 mt-1 max-w-3xl">
-          Formal mathematical formulations, threshold definitions, portfolio construction protocols, and academic citations guiding the NiftyStress-44 benchmark.
+        <p className="text-sm text-slate-600 mt-1 max-w-3xl">
+          Formal mathematical formulations, threshold rules, portfolio construction protocols, and peer-reviewed citations guiding NiftyStress-44.
         </p>
       </div>
 
       {/* Mathematical Formulations Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Metric 1: Maximum Drawdown */}
-        <div className="glass-panel p-6 rounded-2xl border border-[#1E2D4A] space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30">
+            <div className="p-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">
               <TrendingDown className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">1. Maximum Drawdown (MDD)</h3>
-              <p className="text-xs text-slate-400">Peak-to-trough equity decline percentage</p>
+              <h3 className="text-base font-bold text-slate-900">1. Maximum Drawdown (MDD)</h3>
+              <p className="text-xs text-slate-500">Peak-to-trough equity decline percentage</p>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#080E1E] border border-[#1E2D4A] font-mono text-xs text-cyan-300 space-y-2">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 space-y-1.5">
             <div>{"W_t = ∏(1 + r_τ)   [Cumulative Portfolio Wealth]"}</div>
             <div>{"M_t = max_{τ ≤ t} (W_τ)   [Running Peak]"}</div>
-            <div className="text-rose-400 font-bold">{"MDD = min_t [(W_t - M_t) / M_t] × 100%"}</div>
+            <div className="text-rose-700 font-bold">{"MDD = min_t [(W_t - M_t) / M_t] × 100%"}</div>
           </div>
 
-          <p className="text-xs text-slate-300 leading-relaxed">
-            MDD measures the maximum percentage loss experienced from the preceding high-water mark within the designated crisis window. It is expressed as a signed negative percentage.
+          <p className="text-xs text-slate-600 leading-relaxed">
+            MDD measures the largest percentage loss from a preceding high-water mark inside the designated window, expressed as a signed negative percentage.
           </p>
         </div>
 
-        {/* Metric 2: Value at Risk */}
-        <div className="glass-panel p-6 rounded-2xl border border-[#1E2D4A] space-y-4">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+            <div className="p-2.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200">
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">2. Value at Risk (VaR 95%)</h3>
-              <p className="text-xs text-slate-400">5th percentile daily return quantile</p>
+              <h3 className="text-base font-bold text-slate-900">2. Value at Risk (VaR 95%)</h3>
+              <p className="text-xs text-slate-500">5th percentile daily return quantile</p>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#080E1E] border border-[#1E2D4A] font-mono text-xs text-cyan-300 space-y-2">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 space-y-1.5">
             <div>{"F_R(x) = P(R_t ≤ x)   [Empirical Return Distribution]"}</div>
-            <div className="text-amber-400 font-bold">{"VaR_0.95 = F_R^{-1}(0.05) × 100%"}</div>
+            <div className="text-amber-700 font-bold">{"VaR_0.95 = F_R^{-1}(0.05) × 100%"}</div>
           </div>
 
-          <p className="text-xs text-slate-300 leading-relaxed">
-            Computed via non-parametric historical simulation from daily simple returns during the stress window. Reported as a signed return quantile (e.g. -4.20% represents a daily loss exceeding 4.2% on 5% of trading days).
+          <p className="text-xs text-slate-600 leading-relaxed">
+            Computed via non-parametric historical simulation from daily simple returns during the window. Reported as a signed daily return quantile.
           </p>
         </div>
 
-        {/* Metric 3: Sharpe Ratio Drop */}
-        <div className="glass-panel p-6 rounded-2xl border border-[#1E2D4A] space-y-4">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+            <div className="p-2.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">
               <ArrowDownRight className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">3. Sharpe Ratio Drop (ΔSharpe)</h3>
-              <p className="text-xs text-slate-400">Stress performance relative to 90-day baseline</p>
+              <h3 className="text-base font-bold text-slate-900">3. Sharpe Ratio Change (ΔSharpe)</h3>
+              <p className="text-xs text-slate-500">Window performance relative to 90-day baseline</p>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#080E1E] border border-[#1E2D4A] font-mono text-xs text-cyan-300 space-y-2">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 space-y-1.5">
             <div>{"Sharpe = (μ / σ) × √252"}</div>
-            <div className="text-cyan-400 font-bold">{"ΔSharpe = Sharpe_stress − Sharpe_baseline"}</div>
+            <div className="text-blue-700 font-bold">{"ΔSharpe = Sharpe_stress − Sharpe_baseline"}</div>
           </div>
 
-          <p className="text-xs text-slate-300 leading-relaxed">
-            Measures the structural deterioration in risk-adjusted performance during crisis periods compared to peacetime conditions. A negative value indicates that risk-adjusted returns degraded relative to pre-stress levels.
+          <p className="text-xs text-slate-600 leading-relaxed">
+            Measures the change in annualized risk-adjusted performance relative to the 90-calendar-day pre-window baseline. Negative values indicate deterioration.
           </p>
         </div>
 
-        {/* Metric 4: Recovery Days */}
-        <div className="glass-panel p-6 rounded-2xl border border-[#1E2D4A] space-y-4">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-purple-500/20 text-purple-400 border border-purple-500/30">
+            <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200">
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">4. Recovery Days</h3>
-              <p className="text-xs text-slate-400">Trading days elapsed from trough to pre-stress peak</p>
+              <h3 className="text-base font-bold text-slate-900">4. Recovery Days</h3>
+              <p className="text-xs text-slate-500">Trading days elapsed from trough back to peak</p>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#080E1E] border border-[#1E2D4A] font-mono text-xs text-cyan-300 space-y-2">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 space-y-1.5">
             <div>{"t_peak = argmax(W_t),   t_trough = argmin(Drawdown_t)"}</div>
-            <div className="text-purple-400 font-bold">{"t_rec = min { t > t_trough : W_t ≥ W_{t_peak} }"}</div>
+            <div className="text-indigo-700 font-bold">{"t_rec = min { t > t_trough : W_t ≥ W_{t_peak} }"}</div>
             <div>{"Recovery Days = t_rec − t_trough   [NaN if t_rec > window_end]"}</div>
           </div>
 
-          <p className="text-xs text-slate-300 leading-relaxed">
-            Per the official specification: if price does not rebound to its pre-stress high prior to the window end date, recovery days is recorded as NaN.
+          <p className="text-xs text-slate-600 leading-relaxed">
+            If the portfolio does not regain its pre-trough peak prior to the window end date, window-censored recovery is recorded as NaN while extended tracking follows through 2024.
           </p>
         </div>
       </div>
 
       {/* Official Risk Threshold Definition Card */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-[#1E2D4A] space-y-4">
-        <h3 className="text-base font-bold text-white flex items-center space-x-2">
-          <Layers className="w-4 h-4 text-cyan-400" />
+      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <h3 className="text-base font-bold text-slate-900 flex items-center space-x-2">
+          <Layers className="w-4 h-4 text-blue-700" />
           <span>Official Risk Labeling Rules (Objective 2 Specification)</span>
         </h3>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-xl bg-rose-950/30 border border-rose-500/30 space-y-1.5">
-            <div className="text-xs font-bold text-rose-400 uppercase tracking-wider">High Risk Class</div>
-            <div className="text-base font-extrabold font-mono text-white">MDD &lt; -15.0%</div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Severe capital impairment; recovery likely &gt; 60 days. Requires aggressive hedging or tactical de-risking.
+          <div className="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+            <div className="text-xs font-bold text-rose-800 uppercase tracking-wider">High Risk Class</div>
+            <div className="text-base font-bold font-mono text-slate-900">MDD &lt; -15.0%</div>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              Severe capital impairment (26 crisis records). Requires aggressive hedging or defensive rotation.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 space-y-1.5">
-            <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">Medium Risk Class</div>
-            <div className="text-base font-extrabold font-mono text-white">-15.0% ≤ MDD &lt; -5.0%</div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Moderate portfolio drawdown; partial hedging and defensive allocation effective at mitigating losses.
+          <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+            <div className="text-xs font-bold text-amber-800 uppercase tracking-wider">Medium Risk Class</div>
+            <div className="text-base font-bold font-mono text-slate-900">-15.0% ≤ MDD &lt; -5.0%</div>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              Moderate portfolio drawdown (18 crisis records). Partial hedging and defensive allocation help cushion losses.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/30 space-y-1.5">
-            <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider">Low Risk Class</div>
-            <div className="text-base font-extrabold font-mono text-white">MDD ≥ -5.0%</div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Resilient sector; minimal capital drawdown. (Zero empirical occurrences during market-wide crises).
+          <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+            <div className="text-xs font-bold text-emerald-800 uppercase tracking-wider">Low Risk Class</div>
+            <div className="text-base font-bold font-mono text-slate-900">MDD ≥ -5.0%</div>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              Resilient regime (0 crisis records due to ≥ 5% NIFTY 50 hurdle; 11/11 sectors in Late-2023 Calm Control).
             </p>
           </div>
         </div>
       </div>
 
-      {/* Peer-Reviewed References Section */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-[#1E2D4A] space-y-4">
-        <h3 className="text-base font-bold text-white flex items-center space-x-2">
-          <FileText className="w-4 h-4 text-cyan-400" />
-          <span>Peer-Reviewed Academic & Institutional References</span>
+      {/* References Section */}
+      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <h3 className="text-base font-bold text-slate-900 flex items-center space-x-2">
+          <FileText className="w-4 h-4 text-blue-700" />
+          <span>Peer-Reviewed &amp; Institutional References</span>
         </h3>
 
-        <div className="divide-y divide-[#1E2D4A]">
+        <div className="divide-y divide-slate-200">
           {references.map((ref, idx) => (
             <div key={idx} className="py-4 first:pt-0 last:pb-0 space-y-1">
-              <div className="text-xs font-semibold text-cyan-400">
-                {ref.authors} ({ref.year}). "{ref.title}."
+              <div className="text-xs font-semibold text-blue-800">
+                {ref.authors} ({ref.year}). &ldquo;{ref.title}.&rdquo;
               </div>
-              <div className="text-xs text-slate-300 italic">
-                {ref.journal}
-              </div>
-              <div className="text-[11px] text-slate-400 mt-1">
-                <strong className="text-slate-400">Methodological Application:</strong> {ref.purpose}
+              <div className="text-xs text-slate-700 italic">{ref.journal}</div>
+              <div className="text-[11px] text-slate-500 mt-1">
+                <strong className="text-slate-700">Application:</strong> {ref.purpose}
               </div>
             </div>
           ))}

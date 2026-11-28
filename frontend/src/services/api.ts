@@ -5,7 +5,8 @@ import {
   RiskMatrixResponse,
   RiskRecord,
   ModelEvaluationResponse,
-  TrajectoryPoint
+  TrajectoryPoint,
+  CalmBenchmarkResponse
 } from '../types';
 
 const API_BASE = '/api';
@@ -85,6 +86,12 @@ export const api = {
   async getProvenance() {
     const res = await fetch(`${API_BASE}/provenance`);
     if (!res.ok) throw new Error('Failed to fetch provenance');
+    return res.json();
+  },
+
+  async getCalmBenchmark(): Promise<CalmBenchmarkResponse> {
+    const res = await fetch(`${API_BASE}/calm-benchmark`);
+    if (!res.ok) throw new Error('Failed to fetch calm benchmark');
     return res.json();
   }
 };

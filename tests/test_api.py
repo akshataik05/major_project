@@ -77,3 +77,13 @@ class TestAPIEndpoints:
 
         res_excel = client.get('/api/export/excel')
         assert res_excel.status_code == 200
+
+    def test_calm_benchmark(self):
+        res = client.get('/api/calm-benchmark')
+        assert res.status_code == 200
+        data = res.json()
+        assert data['total_sectors'] == 11
+        assert data['low_risk_count'] == 11
+        assert data['nifty50_mdd_pct'] > -5.0
+        assert len(data['records']) == 11
+        assert all(r['risk_label'] == 'Low' for r in data['records'])

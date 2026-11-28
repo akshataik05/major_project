@@ -1,13 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ShieldCheck,
   AlertTriangle,
   FileCheck2,
   CheckCircle2,
-  Info,
-  Clock,
-  Layers,
-  FileSpreadsheet
+  Layers
 } from 'lucide-react';
 
 export const QualityProvenancePage: React.FC = () => {
@@ -48,7 +45,7 @@ export const QualityProvenancePage: React.FC = () => {
       id: 'REP-005',
       category: 'Column Naming Conventions',
       severity: 'Minor',
-      description: "Columns used mixed case and parenthesis, e.g., 'Maximum_Drawdown(%)', 'VaR_95(%)' instead of snake_case.",
+      description: "Columns used mixed case and parentheses, e.g., 'Maximum_Drawdown(%)', 'VaR_95(%)' instead of snake_case.",
       action: "Aligned column names exactly to the 9 snake_case schema columns defined in the objective document.",
       status: 'VERIFIED REPAIRED'
     },
@@ -56,125 +53,125 @@ export const QualityProvenancePage: React.FC = () => {
       id: 'REP-006',
       category: 'Target Leakage in ML',
       severity: 'Critical',
-      description: "Baseline classifier included Maximum_Drawdown(%) in Run 1 which causes 100% target leakage, and used 70/30 split instead of 3-fold CV.",
+      description: "Baseline classifier included Maximum_Drawdown(%) in Run 1 which causes ~100% target leakage, and used 70/30 split instead of 3-fold CV.",
       action: "Enforced leak-free feature set (VaR 95%, Sharpe drop) evaluated with Stratified 3-Fold Cross-Validation and Leave-One-Event-Out.",
       status: 'VERIFIED REPAIRED'
     }
   ];
 
   return (
-    <div className="space-y-8 animate-fade-in">
+    <div className="space-y-7">
       {/* Header */}
       <div>
-        <div className="flex items-center space-x-2 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+        <div className="flex items-center space-x-2 text-blue-700 text-xs font-semibold uppercase tracking-wider">
           <ShieldCheck className="w-4 h-4" />
-          <span>Academic Data Quality & Provenance Certification</span>
+          <span>Data Quality &amp; Provenance Certification</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
-          Data Quality & Provenance Audit
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
+          Data Quality &amp; Provenance Audit
         </h2>
-        <p className="text-sm text-slate-400 mt-1 max-w-3xl">
-          Independent verification of dataset authenticity, instrument provenance, mathematical calculation integrity, schema alignment, and auditable repair logs.
+        <p className="text-sm text-slate-600 mt-1 max-w-3xl">
+          Verification of dataset authenticity, instrument provenance, mathematical calculation integrity, schema alignment, and auditable repair logs.
         </p>
       </div>
 
       {/* Audit Verdict Banner */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-cyan-950/40 via-[#0F1A30] to-[#080E1E] space-y-4">
+      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="p-3 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+            <div className="p-3 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">
               <FileCheck2 className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-xs text-slate-400 uppercase tracking-wider">Independent Audit Verdict</div>
-              <h3 className="text-xl font-bold text-white mt-0.5">
+              <div className="text-xs text-slate-500 uppercase tracking-wider font-medium">Independent Audit Verdict</div>
+              <h3 className="text-xl font-bold text-slate-900 mt-0.5">
                 PASS WITH LIMITATIONS
               </h3>
             </div>
           </div>
-          <div className="flex items-center space-x-2 bg-[#080E1E] px-4 py-2 rounded-xl border border-[#1E2D4A] text-xs font-mono text-cyan-300">
-            <span>Audit Ref: AUD-NIFTY44-2026</span>
+          <div className="bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 text-xs font-mono text-slate-700 font-medium">
+            Audit Ref: AUD-NIFTY44-2026
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#1E2D4A]">
-          <div className="p-3 rounded-xl bg-[#080E1E] border border-[#1E2D4A]">
-            <div className="flex items-center space-x-1.5 text-xs text-emerald-400 font-semibold mb-1">
-              <CheckCircle2 className="w-4 h-4" />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-200">
+          <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200">
+            <div className="flex items-center space-x-1.5 text-xs text-emerald-800 font-semibold mb-1">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700" />
               <span>Descriptive Analysis: PASS</span>
             </div>
-            <p className="text-[11px] text-slate-400">
-              Historical return series and MDD/VaR calculations are solid and mathematically verified against public NSE data.
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Historical return series and MDD/VaR calculations are mathematically verified against public NSE data.
             </p>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#080E1E] border border-[#1E2D4A]">
-            <div className="flex items-center space-x-1.5 text-xs text-emerald-400 font-semibold mb-1">
-              <CheckCircle2 className="w-4 h-4" />
+          <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200">
+            <div className="flex items-center space-x-1.5 text-xs text-emerald-800 font-semibold mb-1">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700" />
               <span>Risk-Label Generation: PASS</span>
             </div>
-            <p className="text-[11px] text-slate-400">
-              MDD threshold rules are accurately applied. Zero Low-Risk count confirmed as an authentic empirical market property.
+            <p className="text-xs text-slate-600 leading-relaxed">
+              MDD threshold rules are accurately applied. Zero Low-Risk crisis count confirmed via Calm Control validation.
             </p>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#080E1E] border border-[#1E2D4A]">
-            <div className="flex items-center space-x-1.5 text-xs text-amber-400 font-semibold mb-1">
-              <AlertTriangle className="w-4 h-4" />
+          <div className="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+            <div className="flex items-center space-x-1.5 text-xs text-amber-800 font-semibold mb-1">
+              <AlertTriangle className="w-4 h-4 text-amber-600" />
               <span>ML Experiments: PASS WITH LIMITATIONS</span>
             </div>
-            <p className="text-[11px] text-slate-400">
-              Sample size is small (N=44) with 2 populated classes. Stratified 3-Fold CV and strict MDD exclusion required.
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Crisis sample size is N=44 across 2 populated classes. Stratified 3-Fold CV and strict MDD exclusion enforced.
             </p>
           </div>
         </div>
       </div>
 
       {/* Provenance Card */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-[#1E2D4A] space-y-4">
-        <h3 className="text-base font-bold text-white flex items-center space-x-2">
-          <Layers className="w-4 h-4 text-cyan-400" />
-          <span>Data Provenance & Instrument Construction</span>
+      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <h3 className="text-base font-bold text-slate-900 flex items-center space-x-2">
+          <Layers className="w-4 h-4 text-blue-700" />
+          <span>Data Provenance &amp; Instrument Construction</span>
         </h3>
-        <p className="text-xs text-slate-300 leading-relaxed">
-          The underlying data represents genuine historical daily market observations for <strong className="text-cyan-400">49 NSE equity tickers</strong> across the 11 official sectors from <strong className="text-white">January 1, 2019 to December 30, 2024</strong> (1,480 daily trading bars per sector). Prices were retrieved via Yahoo Finance (<code className="text-cyan-400">yfinance</code> API) with corporate splits, dividends, and bonus issues fully adjusted (<code className="text-cyan-400">auto_adjust=True</code>). No synthetic data was generated.
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          The underlying dataset represents genuine historical daily market observations for <strong className="text-slate-900">49 NSE equity tickers</strong> across the 11 official sectors from <strong className="text-slate-900">January 1, 2019 to December 30, 2024</strong>. Prices were retrieved via Yahoo Finance (<code className="text-blue-700 bg-blue-50 px-1 rounded">yfinance</code> API) with corporate splits and dividends adjusted (<code className="text-blue-700 bg-blue-50 px-1 rounded">auto_adjust=True</code>). Zero synthetic records were created.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div className="p-3 rounded-xl bg-[#080E1E] border border-[#1E2D4A]">
-            <div className="text-slate-500 text-[10px]">Primary Source</div>
-            <div className="font-semibold text-white mt-0.5">Yahoo Finance / NSE</div>
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="text-slate-500 text-[11px]">Primary Source</div>
+            <div className="font-semibold text-slate-900 mt-0.5">Yahoo Finance / NSE</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#080E1E] border border-[#1E2D4A]">
-            <div className="text-slate-500 text-[10px]">Historical Range</div>
-            <div className="font-semibold text-white mt-0.5">2019–2024 (6 Years)</div>
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="text-slate-500 text-[11px]">Historical Range</div>
+            <div className="font-semibold text-slate-900 mt-0.5">2019–2024 (6 Years)</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#080E1E] border border-[#1E2D4A]">
-            <div className="text-slate-500 text-[10px]">Constituent Tickers</div>
-            <div className="font-semibold text-white mt-0.5">49 Verified Equities</div>
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="text-slate-500 text-[11px]">Constituent Tickers</div>
+            <div className="font-semibold text-slate-900 mt-0.5">49 Verified Equities</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#080E1E] border border-[#1E2D4A]">
-            <div className="text-slate-500 text-[10px]">Weighting Scheme</div>
-            <div className="font-semibold text-white mt-0.5">Equal-Weighted (1/N)</div>
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="text-slate-500 text-[11px]">Weighting Scheme</div>
+            <div className="font-semibold text-slate-900 mt-0.5">Equal-Weighted (1/N)</div>
           </div>
         </div>
       </div>
 
       {/* Repair Log Table */}
-      <div className="glass-panel rounded-2xl border border-[#1E2D4A] overflow-hidden shadow-2xl">
-        <div className="px-6 py-4 bg-[#101C35] border-b border-[#1E2D4A] flex items-center justify-between">
+      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+        <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-white">Auditable Repair & Enhancement Log</h3>
-            <p className="text-xs text-slate-400 mt-0.5">All 6 technical and methodological corrections applied to certify the dataset.</p>
+            <h3 className="text-sm font-bold text-slate-900">Auditable Repair &amp; Enhancement Log</h3>
+            <p className="text-xs text-slate-500 mt-0.5">All 6 technical and methodological corrections applied to certify the dataset.</p>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">
+          <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">
             6 / 6 RESOLVED
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#0C1527] text-slate-400 uppercase tracking-wider border-b border-[#1E2D4A]">
+            <thead className="bg-slate-50 text-slate-600 uppercase tracking-wider border-b border-slate-200">
               <tr>
                 <th className="py-3 px-4">Issue ID</th>
                 <th className="py-3 px-4">Category</th>
@@ -184,24 +181,28 @@ export const QualityProvenancePage: React.FC = () => {
                 <th className="py-3 px-4 text-center">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1E2D4A] text-slate-300">
+            <tbody className="divide-y divide-slate-200 text-slate-700">
               {repairLog.map((r) => (
-                <tr key={r.id} className="hover:bg-[#0F1A30] transition-colors">
-                  <td className="py-3.5 px-4 font-mono font-bold text-cyan-400 whitespace-nowrap">{r.id}</td>
-                  <td className="py-3.5 px-4 font-medium text-white whitespace-nowrap">{r.category}</td>
+                <tr key={r.id} className="hover:bg-slate-50 transition-colors">
+                  <td className="py-3.5 px-4 font-mono font-bold text-blue-700 whitespace-nowrap">{r.id}</td>
+                  <td className="py-3.5 px-4 font-semibold text-slate-900 whitespace-nowrap">{r.category}</td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
-                      r.severity === 'Critical' ? 'bg-rose-950 text-rose-400 border-rose-800' :
-                      r.severity === 'Major' ? 'bg-amber-950 text-amber-400 border-amber-800' :
-                      'bg-slate-800 text-slate-300 border-slate-700'
-                    }`}>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                        r.severity === 'Critical'
+                          ? 'bg-rose-50 text-rose-800 border-rose-200'
+                          : r.severity === 'Major'
+                          ? 'bg-amber-50 text-amber-800 border-amber-200'
+                          : 'bg-slate-100 text-slate-700 border-slate-200'
+                      }`}
+                    >
                       {r.severity}
                     </span>
                   </td>
-                  <td className="py-3.5 px-6 text-slate-300 leading-relaxed min-w-[240px]">{r.description}</td>
-                  <td className="py-3.5 px-6 text-slate-300 leading-relaxed min-w-[240px]">{r.action}</td>
+                  <td className="py-3.5 px-6 text-slate-600 leading-relaxed min-w-[230px]">{r.description}</td>
+                  <td className="py-3.5 px-6 text-slate-700 leading-relaxed min-w-[230px]">{r.action}</td>
                   <td className="py-3.5 px-4 text-center whitespace-nowrap">
-                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">
+                    <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
                       <CheckCircle2 className="w-3 h-3" />
                       <span>{r.status}</span>
                     </span>

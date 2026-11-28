@@ -123,3 +123,17 @@ export interface TrajectoryPoint {
   drawdown_pct: number;
   daily_return_pct: number;
 }
+
+export interface CalmBenchmarkResponse {
+  event_id: string;
+  window_name: string;
+  window_start: string;
+  window_end: string;
+  trading_days: number;
+  nifty50_mdd_pct: number;
+  hurdle_threshold_pct: number;
+  low_risk_count: number;
+  total_sectors: number;
+  explanation: string;
+  records: RiskRecord[];
+}
